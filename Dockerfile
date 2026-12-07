@@ -33,7 +33,7 @@ ARG NEXT_PUBLIC_LANDING_URL
 # ---------------------------------------------------------------------------
 # Stage 1: fetch upstream source at the pinned tag and apply our patch set.
 # ---------------------------------------------------------------------------
-FROM node:24@sha256:be23f54a88d34e8824c741b19b91064094f92c1c97b194144bfc8b50d67258e2 AS source
+FROM node:25@sha256:78839ac448c23517f8eab2e8f7943d9b4f73979eb7f8bed2c73dbf72ff869e7b AS source
 ARG UPSTREAM_REPO
 ARG UPSTREAM_TAG
 ARG UPSTREAM_COMMIT
@@ -55,7 +55,7 @@ RUN for p in /patches/*.patch; do echo "applying $p"; git apply -p1 --verbose "$
 # Mirrors upstream CI (pnpm + nx); the login `build` script assembles the
 # standalone (copies scripts/* + public, swaps server.mjs in as server.js).
 # ---------------------------------------------------------------------------
-FROM node:24@sha256:be23f54a88d34e8824c741b19b91064094f92c1c97b194144bfc8b50d67258e2 AS builder
+FROM node:25@sha256:78839ac448c23517f8eab2e8f7943d9b4f73979eb7f8bed2c73dbf72ff869e7b AS builder
 ARG NEXT_PUBLIC_LANDING_URL
 RUN test -n "${NEXT_PUBLIC_LANDING_URL}" \
     || { echo "ERROR: NEXT_PUBLIC_LANDING_URL build arg is empty; the image would ship unbranded. Set the NEXT_PUBLIC_LANDING_URL Actions variable (CI) or pass --build-arg (local)."; exit 1; }
@@ -107,7 +107,7 @@ RUN pnpm exec nx run @zitadel/proto:generate \
 # "restore upstream fidelity" — (2) in particular is a license obligation,
 # not a style choice. See the comment on each.
 # ---------------------------------------------------------------------------
-FROM node:24-alpine@sha256:e67514e5d0f6c46656005e1b693b2ec9d52e80b641307de684d4a015ba7a4eaf
+FROM node:25-alpine@sha256:bdf2cca6fe3dabd014ea60163eca3f0f7015fbd5c7ee1b0e9ccb4ced6eb02ef4
 # --- departure 1 of 2 from upstream apps/login/Dockerfile -------------------
 # Hardening on top of the digest-pinned base (zitadel-login#1):
 #   * `apk upgrade` pulls the distro fixes that landed after the node image
